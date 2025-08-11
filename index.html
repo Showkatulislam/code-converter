@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Character ↔ Number Converter</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    textarea, input { width: 100%; padding: 8px; margin-top: 4px; margin-bottom: 10px; }
+    button { padding: 8px 12px; margin-right: 5px; }
+    .output { padding: 10px; border: 1px solid #ccc; min-height: 40px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Character ↔ Number Converter</h1>
+  <p>Mapping: c=1, i=2, t=3, y=4, g=5, o=6, l=7, d=8, e=9, n=0</p>
+
+  <h2>Character to Number</h2>
+  <textarea id="charInput" rows="3" placeholder="Enter text (e.g., city golden)"></textarea>
+  <button onclick="convertToNumbers()">Convert to Numbers</button>
+  <div id="numberOutput" class="output"></div>
+
+  <h2>Number to Character</h2>
+  <textarea id="numInput" rows="3" placeholder="Enter numbers (e.g., 1234 567890)"></textarea>
+  <button onclick="convertToChars()">Convert to Characters</button>
+  <div id="charOutput" class="output"></div>
+
+  <script>
+    const charToNumMap = {
+      c: '1', i: '2', t: '3', y: '4',
+      g: '5', o: '6', l: '7', d: '8', e: '9', n: '0'
+    };
+    const numToCharMap = Object.fromEntries(Object.entries(charToNumMap).map(([k,v]) => [v,k]));
+
+    function convertToNumbers() {
+      const text = document.getElementById('charInput').value;
+      let result = '';
+      for (const ch of text.toLowerCase()) {
+        if (charToNumMap[ch]) {
+          result += charToNumMap[ch];
+        } else {
+          result += ch; // keep spaces or unknown chars
+        }
+      }
+      document.getElementById('numberOutput').textContent = result;
+    }
+
+    function convertToChars() {
+      const nums = document.getElementById('numInput').value;
+      let result = '';
+      for (const ch of nums) {
+        if (numToCharMap[ch]) {
+          result += numToCharMap[ch];
+        } else {
+          result += ch; // keep spaces or unknown chars
+        }
+      }
+      document.getElementById('charOutput').textContent = result;
+    }
+  </script>
+</body>
+</html>
